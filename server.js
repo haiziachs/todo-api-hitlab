@@ -45,6 +45,20 @@ app.post("/api/todos", (req, res) => {
     });
 });
 
+app.delete("/api/todos/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = todos.findIndex((todo) => todo.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({
+            success: false,
+            message: "To-do tidak ditemukan"
+        });
+    }
+
+    todos.splice(index, 1);
+    res.json({ success: true, message: "To-do berhasil dihapus" });
+});
 app.listen(PORT, () => {
     console.log("Server aktif di http://localhost:" + PORT);
 });
